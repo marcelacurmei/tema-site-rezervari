@@ -177,3 +177,27 @@ body[data-fila="crm"] .panou { max-width: 1400px; }
 .raport__total { font-size: 1.35rem; font-weight: 800; margin: 2px 0 8px; }
 .raport__cat { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
 .raport__cat li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid var(--margine); padding-top: 4px; }
+
+/* ---------- Tema 3: sursa „Voce”, autorul mutării, facturi ---------- */
+.sursa[data-sursa="Voce"] { background: #f3e8fd; color: #6b2fa3; }
+.autor { justify-self: start; font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #eef1f2; color: #3c4a4c; }
+.autor[data-autor="MCP"] { background: #e8f0ff; color: #1d4ed8; }
+.autor[data-autor="Factură"] { background: #e6f6ea; color: #17733a; }
+.coloana[data-etapa="achitat"] .coloana__titlu { color: #17733a; }
+.fisa-facturi { margin-top: 18px; border-top: 1px solid var(--margine); padding-top: 12px; }
+.facturi { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.factura { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--margine); border-radius: 10px; background: #fff; }
+.factura[data-status="achitata"] { background: #f3fbf5; }
+.factura .nota { margin: 0; }
+.factura__sus { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.factura__butoane { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.factura__butoane a { text-decoration: none; }
+.insigna-status { font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: #fff1d6; color: #8a5a00; }
+.insigna-status[data-status="achitata"] { background: #dcf3e2; color: #17733a; }
+.insigna-auto { font-size: .72rem; padding: 1px 8px; border-radius: 999px; background: #eef1f2; color: #3c4a4c; }
+.factura-noua { display: grid; gap: 8px; margin: 8px 0; }
+.factura-noua .nota { margin: 0; }
+.pozitii { display: grid; gap: 6px; }
+.poz { display: grid; grid-template-columns: minmax(0, 1fr) 64px 90px 34px; gap: 6px; }
+.poz input { padding: 8px; font-size: .9rem; }
+.poz-total { font-weight: 700; margin: 0; }

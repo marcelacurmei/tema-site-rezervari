@@ -1,4 +1,5 @@
 import { valideaza, aziChisinau, adunaZile, noptiIntre, formatData } from '/comun.js';
+import { OFERTA } from '/oferta.js';
 
 const T = {
   ro: {
@@ -27,6 +28,12 @@ const T = {
     i1: 'Check-in de la 14:00, check-out până la 12:00.',
     i2: 'Fumatul și petrecerile sunt interzise.',
     i3: 'Adresa: str. Europa 7, Satul German, Chișinău.',
+    m_facilitati: 'Facilități', m_galerie: 'Galerie', m_preturi: 'Prețuri', m_cerere: 'Rezervare', m_contacte: 'Contacte',
+    g_titlu: 'Cum arată studioul', g_nota: 'Poze ilustrative (Pexels, autor Max Vakhtbovych) – exemplu pentru temă.',
+    p_titlu: 'Prețuri', p_nota: 'Prețuri de exemplu, pentru 1–3 oaspeți. Curățenia, lenjeria și Wi-Fi sunt incluse.',
+    pr: { noapte: '1–2 nopți', lung: 'de la 3 nopți', transfer: 'Transfer aeroport ↔ studio', devreme: 'Check-in devreme (de la 10:00)', pe_noapte: 'pe noapte', o_cale: 'o cale', o_data: 'o dată' },
+    k_titlu: 'Contacte și reguli', k_exemplu: '(număr de exemplu)', k_program: 'Răspundem zilnic, 08:00–22:00.',
+    v_text: 'Aveți întrebări? Vorbiți cu asistentul nostru vocal – vă arată și secțiunile site-ului.',
     e: {
       obligatoriu: 'Câmp obligatoriu.',
       nume_invalid: 'Scrieți numele (cel puțin 2 litere).',
@@ -69,6 +76,12 @@ const T = {
     i1: 'Заезд с 14:00, выезд до 12:00.',
     i2: 'Курение и вечеринки запрещены.',
     i3: 'Адрес: ул. Европа 7, Сатул Герман, Кишинёв.',
+    m_facilitati: 'Удобства', m_galerie: 'Фото', m_preturi: 'Цены', m_cerere: 'Бронь', m_contacte: 'Контакты',
+    g_titlu: 'Как выглядит студия', g_nota: 'Фото для примера (Pexels, автор Max Vakhtbovych) — пример для домашнего задания.',
+    p_titlu: 'Цены', p_nota: 'Цены для примера, для 1–3 гостей. Уборка, постельное бельё и Wi-Fi включены.',
+    pr: { noapte: '1–2 ночи', lung: 'от 3 ночей', transfer: 'Трансфер аэропорт ↔ студия', devreme: 'Ранний заезд (с 10:00)', pe_noapte: 'за ночь', o_cale: 'в одну сторону', o_data: 'разово' },
+    k_titlu: 'Контакты и правила', k_exemplu: '(номер для примера)', k_program: 'Отвечаем ежедневно, 08:00–22:00.',
+    v_text: 'Есть вопросы? Поговорите с нашим голосовым помощником — он покажет и нужный раздел сайта.',
     e: {
       obligatoriu: 'Обязательное поле.',
       nume_invalid: 'Укажите имя (минимум 2 буквы).',
@@ -111,6 +124,12 @@ const T = {
     i1: 'Заїзд з 14:00, виїзд до 12:00.',
     i2: 'Куріння та вечірки заборонені.',
     i3: 'Адреса: вул. Європа 7, Сатул Герман, Кишинів.',
+    m_facilitati: 'Зручності', m_galerie: 'Фото', m_preturi: 'Ціни', m_cerere: 'Бронювання', m_contacte: 'Контакти',
+    g_titlu: 'Який вигляд має студія', g_nota: 'Ілюстративні фото (Pexels, автор Max Vakhtbovych) — приклад для домашнього завдання.',
+    p_titlu: 'Ціни', p_nota: 'Ціни для прикладу, для 1–3 гостей. Прибирання, білизна та Wi-Fi включені.',
+    pr: { noapte: '1–2 ночі', lung: 'від 3 ночей', transfer: 'Трансфер аеропорт ↔ студія', devreme: 'Ранній заїзд (з 10:00)', pe_noapte: 'за ніч', o_cale: 'в один бік', o_data: 'одноразово' },
+    k_titlu: 'Контакти та правила', k_exemplu: '(номер для прикладу)', k_program: 'Відповідаємо щодня, 08:00–22:00.',
+    v_text: 'Є питання? Поговоріть з нашим голосовим помічником — він покаже й потрібний розділ сайту.',
     e: {
       obligatoriu: 'Обовʼязкове поле.',
       nume_invalid: 'Вкажіть імʼя (щонайменше 2 літери).',
@@ -153,6 +172,12 @@ const T = {
     i1: 'Check-in from 14:00, check-out by 12:00.',
     i2: 'No smoking and no parties.',
     i3: 'Address: 7 Europa St., Satul German, Chișinău.',
+    m_facilitati: 'Amenities', m_galerie: 'Gallery', m_preturi: 'Prices', m_cerere: 'Booking', m_contacte: 'Contacts',
+    g_titlu: 'What the studio looks like', g_nota: 'Illustrative photos (Pexels, by Max Vakhtbovych) – a homework example.',
+    p_titlu: 'Prices', p_nota: 'Example prices, for 1–3 guests. Cleaning, linen and Wi-Fi included.',
+    pr: { noapte: '1–2 nights', lung: 'from 3 nights', transfer: 'Airport ↔ studio transfer', devreme: 'Early check-in (from 10:00)', pe_noapte: 'per night', o_cale: 'one way', o_data: 'one-off' },
+    k_titlu: 'Contacts and rules', k_exemplu: '(example number)', k_program: 'We reply daily, 08:00–22:00.',
+    v_text: 'Questions? Talk to our voice assistant – it can also show you any section of the site.',
     e: {
       obligatoriu: 'This field is required.',
       nume_invalid: 'Please enter your name (at least 2 letters).',
@@ -205,7 +230,26 @@ function aplicaLimba(l) {
     b.setAttribute('aria-pressed', String(b.dataset.limba === l));
   });
   arataErori(ultimeleErori, false);
+  deseneazaPreturi(d.pr);
   try { localStorage.setItem('limba', l); } catch { /* nu e grav */ }
+  document.dispatchEvent(new CustomEvent('limba', { detail: l }));
+}
+
+function deseneazaPreturi(pr) {
+  const lei = (x) => `${x.toLocaleString('ro-RO').replace('.', ' ')} lei`;
+  const randuri = [
+    [pr.noapte, `${lei(OFERTA.noapte)} / ${pr.pe_noapte}`],
+    [pr.lung, `${lei(OFERTA.noapteLunga)} / ${pr.pe_noapte}`],
+    [pr.transfer, `${lei(OFERTA.transfer)}, ${pr.o_cale}`],
+    [pr.devreme, `${lei(OFERTA.checkinDevreme)}, ${pr.o_data}`],
+  ];
+  $('tabel-preturi').replaceChildren(...randuri.map(([a, b]) => {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th'); th.scope = 'row'; th.textContent = a;
+    const td = document.createElement('td'); td.textContent = b;
+    tr.append(th, td);
+    return tr;
+  }));
 }
 
 function arataErori(erori, cuFocus = true) {

@@ -53,7 +53,7 @@ export default async function handler(req, res) {
 
       const rand = await insereazaCerere({ ...verificare.curat, sursa: 'Telegram', telegram_id: user.id });
       try {
-        await creeazaClient({ nume: rand.nume, telefon: rand.telefon, sursa: 'Telegram', detalii: detaliiCerere(rand), cerere_id: rand.id, telegram_id: user.id });
+        await creeazaClient({ nume: rand.nume, telefon: rand.telefon, sursa: 'Telegram', detalii: detaliiCerere(rand), cerere_id: rand.id, telegram_id: user.id, sosire: rand.sosire, plecare: rand.plecare, oaspeti: rand.oaspeti });
       } catch (e) {
         console.error('Fișa din CRM nu s-a creat:', e.message);
       }

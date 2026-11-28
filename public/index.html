@@ -20,6 +20,13 @@
         <button type="button" data-limba="en">EN</button>
       </nav>
     </div>
+    <nav class="meniu" aria-label="Secțiuni">
+      <a href="#facilitati" data-t="m_facilitati">Facilități</a>
+      <a href="#galerie" data-t="m_galerie">Galerie</a>
+      <a href="#preturi" data-t="m_preturi">Prețuri</a>
+      <a href="#cerere" data-t="m_cerere">Rezervare</a>
+      <a href="#contacte" data-t="m_contacte">Contacte</a>
+    </nav>
   </header>
 
   <main>
@@ -32,7 +39,7 @@
       </div>
     </section>
 
-    <section class="avantaje" aria-label="Ce primiți">
+    <section id="facilitati" class="avantaje sectiune" aria-label="Facilități">
       <ul class="grila">
         <li><span class="ic" aria-hidden="true">✈️</span><b data-t="a1_t">5 minute de aeroport</b><span data-t="a1_d">cu taxiul, ziua sau noaptea</span></li>
         <li><span class="ic" aria-hidden="true">🛏️</span><b data-t="a2_t">Studio 29 m²</b><span data-t="a2_d">până la 2 adulți și 1 copil</span></li>
@@ -43,7 +50,31 @@
       </ul>
     </section>
 
-    <section id="cerere" class="cerere">
+    <section id="galerie" class="galerie-site sectiune">
+      <h2 data-t="g_titlu">Cum arată studioul</h2>
+      <ul class="poze">
+        <li class="poze__mare"><img src="/poze/studio-1.jpg" alt="Studioul: pat dublu, paravan din lemn și bucătărie" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-2.jpg" alt="Patul dublu cu perne albe" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-3.jpg" alt="Bucătăria albă, cu cuptor și plită" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-4.jpg" alt="Masa pentru două persoane" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-5.jpg" alt="Baia cu duș" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-6.jpg" alt="Intrarea în apartament" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-7.jpg" alt="Zona de zi și dormitorul" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-8.jpg" alt="Patul, paravanul și bucătăria" loading="lazy" width="1400" height="933"></li>
+        <li><img src="/poze/studio-9.jpg" alt="Holul cu dulap și frigiderul" loading="lazy" width="1400" height="933"></li>
+      </ul>
+      <p class="nota nota--mica" data-t="g_nota">Poze ilustrative (Pexels, autor Max Vakhtbovych) – exemplu pentru temă.</p>
+    </section>
+
+    <section id="preturi" class="preturi sectiune">
+      <h2 data-t="p_titlu">Prețuri</h2>
+      <p class="nota" data-t="p_nota">Prețuri de exemplu, pentru 1–3 oaspeți. Curățenia, lenjeria și Wi-Fi sunt incluse.</p>
+      <table class="tabel-preturi">
+        <tbody id="tabel-preturi"></tbody>
+      </table>
+    </section>
+
+    <section id="cerere" class="cerere sectiune">
       <div class="card">
         <div id="zona-formular">
           <h2 data-t="f_titlu">Cerere de rezervare</h2>
@@ -112,14 +143,24 @@
       </div>
     </section>
 
-    <section class="info">
-      <h2 data-t="i_titlu">Bine de știut</h2>
+    <section id="contacte" class="info sectiune">
+      <h2 data-t="k_titlu">Contacte și reguli</h2>
+      <ul class="contacte">
+        <li><span aria-hidden="true">📍</span> <span data-t="i3">Adresa: str. Europa 7, Satul German, Chișinău.</span></li>
+        <li><span aria-hidden="true">📞</span> <a href="tel:+37360000000">+373 60 000 000</a> <span class="nota--mica" data-t="k_exemplu">(număr de exemplu)</span></li>
+        <li><span aria-hidden="true">💬</span> <a href="https://t.me/airport_boutique_cereri_bot" target="_blank" rel="noopener">Telegram</a></li>
+        <li><span aria-hidden="true">🕗</span> <span data-t="k_program">Răspundem zilnic, 08:00–22:00.</span></li>
+      </ul>
+      <h3 data-t="i_titlu">Bine de știut</h3>
       <ul>
         <li data-t="i1">Check-in de la 14:00, check-out până la 12:00.</li>
         <li data-t="i2">Fumatul și petrecerile sunt interzise.</li>
-        <li data-t="i3">Adresa: str. Europa 7, Satul German, Chișinău.</li>
       </ul>
     </section>
+
+    <aside class="voce" id="voce" hidden>
+      <p data-t="v_text">Aveți întrebări? Vorbiți cu asistentul nostru vocal – vă arată și secțiunile site-ului.</p>
+    </aside>
   </main>
 
   <footer class="jos">
@@ -127,5 +168,6 @@
   </footer>
 
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/voce.js"></script>
 </body>
 </html>

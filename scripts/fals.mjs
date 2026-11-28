@@ -13,7 +13,7 @@ export const BON_PROBA = {
 };
 
 export function instaleazaFals({ tacut = false, url = 'https://proba.supabase.co' } = {}) {
-  const tabele = { cereri: [], clienti: [], istoric_etape: [], cheltuieli: [], imagini: [] };
+  const tabele = { cereri: [], clienti: [], istoric_etape: [], cheltuieli: [], imagini: [], facturi: [] };
   const stare = {
     tabele, cereri: tabele.cereri, idUrmator: {}, telegram: [], telegramApeluri: [], tokenuri: new Set(), telegramStricat: false,
     fisiere: new Map(), claude: { apeluri: 0, raspuns: BON_PROBA, cereri: [] }, gemini: { apeluri: 0, stricat: false },
@@ -39,6 +39,7 @@ export function instaleazaFals({ tacut = false, url = 'https://proba.supabase.co
       if (['select', 'order', 'limit'].includes(col)) continue;
       if (val.startsWith('eq.')) r = r.filter((x) => String(x[col]) === val.slice(3));
       else if (val.startsWith('gte.')) r = r.filter((x) => String(x[col]) >= val.slice(4));
+      else if (val.startsWith('lt.')) r = r.filter((x) => String(x[col]) < val.slice(3));
       else if (val.startsWith('in.(')) {
         const lista = val.slice(4, -1).split(',');
         r = r.filter((x) => lista.includes(String(x[col])));
@@ -65,11 +66,17 @@ export function instaleazaFals({ tacut = false, url = 'https://proba.supabase.co
     if (stare.lipsaTabele && tabel !== 'cereri') return json({ message: `relation "public.${tabel}" does not exist`, code: '42P01' }, 404);
     const t = tabele[tabel];
     if (metoda === 'POST') {
+      // Ca indexul unic din tema3.sql: o singură factură automată pe fișă.
+      if (tabel === 'facturi' && corp.motiv === 'auto' && t.some((f) => f.client_id === corp.client_id && f.motiv === 'auto')) {
+        return json({ code: '23505', message: 'duplicate key value violates unique constraint "facturi_auto_o_data"' }, 409);
+      }
       stare.idUrmator[tabel] = (stare.idUrmator[tabel] || 0) + 1;
       const rand = {
         id: stare.idUrmator[tabel], created_at: new Date(Date.now() + stare.idUrmator[tabel]).toISOString(),
         ...(tabel === 'cereri' ? { status: 'noua', sursa: 'Site', telegram_id: null } : {}),
-        ...(tabel === 'clienti' ? { notite: '', detalii: '', telefon: '' } : {}),
+        ...(tabel === 'clienti' ? { notite: '', detalii: '', telefon: '', sosire: null, plecare: null, oaspeti: null } : {}),
+        ...(tabel === 'istoric_etape' ? { sursa: 'Panou' } : {}),
+        ...(tabel === 'facturi' ? { status: 'neachitata', achitata_la: null, fisier_cale: null, trimisa_la: null, trimisa_catre: null, motiv: 'buton' } : {}),
         ...corp,
       };
       t.push(rand);
@@ -96,6 +103,10 @@ export function instaleazaFals({ tacut = false, url = 'https://proba.supabase.co
     const antete = Object.fromEntries([...new Headers(optiuni.headers || {}).entries()].map(([k, v]) => [k.toLowerCase(), v]));
     let corp = null;
     if (typeof optiuni.body === 'string') { try { corp = JSON.parse(optiuni.body); } catch { corp = optiuni.body; } }
+    if (optiuni.body instanceof FormData) {
+      corp = {};
+      for (const [k, val] of optiuni.body.entries()) corp[k] = typeof val === 'string' ? val : { fisier: val.name, octeti: val.size };
+    }
 
     // ---------- Telegram ----------
     if (u.hostname === 'api.telegram.org') {
@@ -106,6 +117,12 @@ export function instaleazaFals({ tacut = false, url = 'https://proba.supabase.co
         stare.telegram.push(corp);
         if (!tacut) console.log(`\n— Telegram (probă) către ${corp.chat_id} —\n` + corp.text.replace(/<\/?b>/g, '') + '\n');
         return json({ ok: true, result: { message_id: stare.telegram.length } });
+      }
+      if (metodaTg === 'sendDocument') {
+        stare.documente = stare.documente || [];
+        stare.documente.push(corp);
+        if (!tacut) console.log(`\n— Telegram (probă): document ${corp.document?.fisier} către ${corp.chat_id} —\n${corp.caption || ''}\n`);
+        return json({ ok: true, result: { message_id: 1000 + stare.documente.length } });
       }
       if (metodaTg === 'getUpdates') {
         return json({ ok: true, result: [{ update_id: 1, message: { chat: { id: 42, type: 'private', first_name: 'Gazda' } } }] });

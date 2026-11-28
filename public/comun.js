@@ -93,3 +93,13 @@ export function formatData(data) {
   const [a, l, z] = String(data).split('-');
   return `${z}.${l}.${a}`;
 }
+
+/** Miezul nopții la Chișinău pentru data „AAAA-LL-ZZ”, ca moment ISO (UTC). */
+export function miezulNoptiiChisinau(data) {
+  const t = Date.parse(`${data}T00:00:00Z`);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+    timeZone: FUS_ORAR, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  const decalaj = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - t;
+  return new Date(t - decalaj).toISOString();
+}

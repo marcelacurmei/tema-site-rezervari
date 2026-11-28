@@ -1,16 +1,19 @@
 // Fila CRM: coloane pe etape, fișa clientului, mutarea între etape, clienți adăugați de mână.
 import { formatOra } from '/comun.js';
 import { $, api, el } from '/admin-baza.js';
+import { sectiuneFacturi } from '/admin-facturi.js';
 
 export const ETAPE = [
   { id: 'noua', nume: 'Cerere nouă' },
   { id: 'contactat', nume: 'Contactat' },
   { id: 'confirmata', nume: 'Rezervare confirmată' },
+  { id: 'achitat', nume: 'Achitat' },
   { id: 'cazat', nume: 'Cazat' },
   { id: 'refuz', nume: 'Refuz' },
 ];
 const NUME_ETAPA = Object.fromEntries(ETAPE.map((e) => [e.id, e.nume]));
-const SURSA_ICON = { Site: '🌐', Telegram: '✈️', Manual: '✍️' };
+const SURSA_ICON = { Site: '🌐', Telegram: '✈️', Manual: '✍️', Voce: '🎙️' };
+const AUTOR_ICON = { MCP: '🔌 MCP', 'Factură': '🧾 Factură', Voce: '🎙️ Voce' };
 
 let clienti = [];
 let deschis = null; // id-ul fișei deschise
@@ -62,11 +65,25 @@ function deseneaza() {
   $('tabla').replaceChildren(...coloane);
 }
 
+function aviz(text) {
+  $('crm-mesaj').textContent = text;
+  clearTimeout(aviz.t);
+  aviz.t = setTimeout(() => { if ($('crm-mesaj').textContent === text) $('crm-mesaj').textContent = ''; }, 8000);
+}
+
+export async function reincarcaFisa(id) {
+  await incarca();
+  if (deschis === id) deschideFisa(id);
+}
+
 async function muta(id, etapa) {
   const c = clienti.find((x) => x.id === id);
   if (!c || c.etapa === etapa) return;
   try {
-    await api('/api/admin/crm', { method: 'PATCH', body: JSON.stringify({ id, etapa }) });
+    const d = await api('/api/admin/crm', { method: 'PATCH', body: JSON.stringify({ id, etapa }) });
+    if (d.client?.factura_auto?.noua) aviz(`🧾 S-a emis automat factura pentru ${d.client.nume} și a plecat pe Telegram.`);
+    else if (d.client?.factura_auto?.noua === false) aviz('🧾 Fișa avea deja factura automată – nu s-a făcut alta.');
+    else if (d.client?.factura_auto?.eroare) aviz(`⚠️ Factura automată nu s-a făcut: ${d.client.factura_auto.eroare}`);
     await incarca();
     if (deschis === id) deschideFisa(id);
   } catch (e) {
@@ -86,7 +103,7 @@ function deschideFisa(id) {
   select.dataset.etapa = c.etapa;
   select.addEventListener('change', () => muta(c.id, select.value));
 
-  const notite = el('textarea', { id: 'fisa-notite', rows: 4, maxLength: 5000, value: c.notite || '', placeholder: 'De exemplu: a cerut transfer de la aeroport, preț oferit 45 €/noapte…' });
+  const notite = el('textarea', { id: 'fisa-notite', rows: 4, maxLength: 5000, value: c.notite || '', placeholder: 'De exemplu: a cerut transfer de la aeroport, preț oferit 1 300 lei/noapte (exemplu)…' });
   const rezultat = el('span', { className: 'nota nota--mica', role: 'status' });
   const salveaza = el('button', { type: 'button', className: 'buton-mic', textContent: 'Salvează notițele' });
   salveaza.addEventListener('click', async () => {
@@ -102,7 +119,8 @@ function deschideFisa(id) {
 
   const istoric = el('ol', { className: 'istoric' }, ...c.istoric.map((h) => el('li', {},
     el('span', { className: 'istoric__data', textContent: formatOra(h.created_at) }),
-    el('span', { textContent: h.din_etapa ? `${NUME_ETAPA[h.din_etapa] || h.din_etapa} → ${NUME_ETAPA[h.in_etapa] || h.in_etapa}` : `Creat în „${NUME_ETAPA[h.in_etapa] || h.in_etapa}”` }))));
+    el('span', { textContent: h.din_etapa ? `${NUME_ETAPA[h.din_etapa] || h.din_etapa} → ${NUME_ETAPA[h.in_etapa] || h.in_etapa}` : `Creat în „${NUME_ETAPA[h.in_etapa] || h.in_etapa}”` }),
+    AUTOR_ICON[h.sursa] ? el('span', { className: 'autor', dataset: { autor: h.sursa }, textContent: AUTOR_ICON[h.sursa] }) : null)));
 
   $('fisa-continut').replaceChildren(
     el('h2', { className: 'fisa__titlu', textContent: c.nume }),
@@ -118,7 +136,8 @@ function deschideFisa(id) {
       el('dt', {}, el('label', { htmlFor: 'fisa-etapa', textContent: 'Mută în etapa' })), el('dd', {}, select)),
     el('div', { className: 'camp' }, el('label', { htmlFor: 'fisa-notite', textContent: 'Notițe' }), notite),
     el('div', { className: 'butoane-rand' }, salveaza, rezultat),
-    el('h3', { textContent: 'Istoricul mutărilor' }), istoric);
+    el('h3', { textContent: 'Istoricul mutărilor' }), istoric,
+    sectiuneFacturi(c, () => reincarcaFisa(c.id)));
   if (!$('fisa').open) $('fisa').showModal();
 }
 

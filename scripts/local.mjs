@@ -16,10 +16,10 @@ if (existsSync(fisierEnv)) {
     const m = linie.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
     if (m && m[2]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
-  console.log('Folosesc cheile reale din .env.local');
 }
 let fals = null;
-if (!existsSync(fisierEnv)) {
+if (process.env.SUPABASE_URL) console.log('Folosesc cheile reale din .env.local');
+else {
   const { instaleazaFals } = await import('./fals.mjs');
   // Fișierele „din Supabase” le servește chiar acest server, ca pozele să se vadă în panou.
   fals = instaleazaFals({ url: `http://localhost:${port}` });

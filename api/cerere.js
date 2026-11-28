@@ -27,7 +27,7 @@ export default async function handler(req, res) {
 
   // Cererea intră singură în CRM, pe prima etapă. Dacă nu reușește, cererea rămâne oricum salvată.
   try {
-    await creeazaClient({ nume: rand.nume, telefon: rand.telefon, sursa: 'Site', detalii: detaliiCerere(rand), cerere_id: rand.id });
+    await creeazaClient({ nume: rand.nume, telefon: rand.telefon, sursa: 'Site', detalii: detaliiCerere(rand), cerere_id: rand.id, sosire: rand.sosire, plecare: rand.plecare, oaspeti: rand.oaspeti });
   } catch (e) {
     console.error('Fișa din CRM nu s-a creat:', e.message);
   }
