@@ -201,3 +201,4 @@ body[data-fila="crm"] .panou { max-width: 1400px; }
 .poz { display: grid; grid-template-columns: minmax(0, 1fr) 64px 90px 34px; gap: 6px; }
 .poz input { padding: 8px; font-size: .9rem; }
 .poz-total { font-weight: 700; margin: 0; }
+.aviz-fisa { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff7e0; border: 1px solid var(--auriu); font-weight: 600; font-size: .92rem; }

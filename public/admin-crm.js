@@ -65,10 +65,12 @@ function deseneaza() {
   $('tabla').replaceChildren(...coloane);
 }
 
-function aviz(text) {
+let avizFisa = null; // mesajul despre factura automată, arătat și în fișa deschisă
+function aviz(text, id) {
+  avizFisa = id ? { id, text } : null;
   $('crm-mesaj').textContent = text;
   clearTimeout(aviz.t);
-  aviz.t = setTimeout(() => { if ($('crm-mesaj').textContent === text) $('crm-mesaj').textContent = ''; }, 8000);
+  aviz.t = setTimeout(() => { if ($('crm-mesaj').textContent === text) $('crm-mesaj').textContent = ''; }, 20000);
 }
 
 export async function reincarcaFisa(id) {
@@ -80,11 +82,12 @@ async function muta(id, etapa) {
   const c = clienti.find((x) => x.id === id);
   if (!c || c.etapa === etapa) return;
   try {
+    avizFisa = null;
     const d = await api('/api/admin/crm', { method: 'PATCH', body: JSON.stringify({ id, etapa }) });
-    if (d.client?.factura_auto?.noua) aviz(`🧾 S-a emis automat factura pentru ${d.client.nume} și a plecat pe Telegram.`);
-    else if (d.client?.factura_auto?.noua === false) aviz('🧾 Fișa avea deja factura automată – nu s-a făcut alta.');
-    else if (d.client?.factura_auto?.eroare) aviz(`⚠️ Factura automată nu s-a făcut: ${d.client.factura_auto.eroare}`);
     await incarca();
+    if (d.client?.factura_auto?.noua) aviz(`🧾 S-a emis automat factura pentru ${d.client.nume} și a plecat pe Telegram.`, id);
+    else if (d.client?.factura_auto?.noua === false) aviz('🧾 Fișa avea deja factura automată – nu s-a făcut alta.', id);
+    else if (d.client?.factura_auto?.eroare) aviz(`⚠️ Factura automată nu s-a făcut: ${d.client.factura_auto.eroare}`, id);
     if (deschis === id) deschideFisa(id);
   } catch (e) {
     if (e.message !== 'neautorizat') alert(`Fișa nu s-a mutat: ${e.message}`);
@@ -136,12 +139,13 @@ function deschideFisa(id) {
       el('dt', {}, el('label', { htmlFor: 'fisa-etapa', textContent: 'Mută în etapa' })), el('dd', {}, select)),
     el('div', { className: 'camp' }, el('label', { htmlFor: 'fisa-notite', textContent: 'Notițe' }), notite),
     el('div', { className: 'butoane-rand' }, salveaza, rezultat),
+    avizFisa && avizFisa.id === c.id ? el('p', { className: 'aviz-fisa', role: 'status', textContent: avizFisa.text }) : null,
     el('h3', { textContent: 'Istoricul mutărilor' }), istoric,
     sectiuneFacturi(c, () => reincarcaFisa(c.id)));
   if (!$('fisa').open) $('fisa').showModal();
 }
 
-$('fisa').addEventListener('close', () => { deschis = null; });
+$('fisa').addEventListener('close', () => { deschis = null; avizFisa = null; });
 $('crm-reincarca').addEventListener('click', incarca);
 
 // ---------- client nou, de mână ----------
