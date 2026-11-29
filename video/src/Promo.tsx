@@ -38,24 +38,25 @@ export const durataTotala = (scene: Scena[], durate: Record<string, number>, fps
 /** Poza orizontală într-un cadru vertical: o plimbăm încet de-a lungul camerei, în jurul punctului `focus` (0–100). */
 const Fundal: React.FC<{ poza: string; lungime: number; index: number; focus: number }> = ({ poza, lungime, index, focus }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
-  const lat = height * 1.5; // pozele sunt 3:2
+  const { width } = useVideoConfig();
+  const inalt = STIL.inaltimeFoto;
+  const lat = inalt * 1.5; // pozele sunt 3:2
   const surplus = lat - width;
   const centru = -surplus * (focus / 100);
   const spreDreapta = index % 2 === 0;
-  const a = Math.max(-surplus, Math.min(0, centru + (spreDreapta ? 160 : -160)));
-  const b = Math.max(-surplus, Math.min(0, centru + (spreDreapta ? -160 : 160)));
+  const a = Math.max(-surplus, Math.min(0, centru + (spreDreapta ? 120 : -120)));
+  const b = Math.max(-surplus, Math.min(0, centru + (spreDreapta ? -120 : 120)));
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: STIL.verde }}>
       <Img
         src={staticFile(poza)}
         style={{
-          position: 'absolute', top: 0, left: 0, height, width: lat, maxWidth: 'none',
+          position: 'absolute', top: 0, left: 0, height: inalt, width: lat, maxWidth: 'none',
           translate: interpolate(frame, [0, lungime], [`${a}px 0px`, `${b}px 0px`], clamp),
-          scale: interpolate(frame, [0, lungime], [1.02, 1.08], clamp),
+          scale: interpolate(frame, [0, lungime], [1.03, 1.09], clamp),
         }}
       />
-      <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(31,58,61,0.75) 0%, rgba(31,58,61,0) 22%, rgba(31,58,61,0) 45%, rgba(20,38,40,0.92) 78%, rgba(20,38,40,0.97) 100%)' }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(31,58,61,0.7) 0px, rgba(31,58,61,0) 300px, rgba(31,58,61,0) ${inalt - 380}px, ${STIL.verde} ${inalt}px, ${STIL.verde} 100%)` }} />
     </AbsoluteFill>
   );
 };
@@ -73,7 +74,7 @@ const Marca: React.FC<{ eticheta: string }> = ({ eticheta }) => (
 const Titlu: React.FC<{ text: string; mare?: boolean }> = ({ text, mare }) => {
   const frame = useCurrentFrame();
   return (
-    <div style={{ position: 'absolute', left: 80, right: 80, bottom: mare ? 860 : 700 }}>
+    <div style={{ position: 'absolute', left: 80, right: 80, bottom: mare ? 790 : 530 }}>
       <div
         style={{
           fontFamily: STIL.fontTitlu, fontWeight: 700, color: STIL.alb, fontSize: mare ? 112 : 100, lineHeight: 1.05,
@@ -95,7 +96,7 @@ const Subtitrare: React.FC<{ text: string; de: number }> = ({ text, de }) => {
   return (
     <div
       style={{
-        position: 'absolute', left: 80, right: 80, bottom: 330, padding: '34px 40px', borderRadius: 28,
+        position: 'absolute', left: 80, right: 80, bottom: 250, padding: '34px 40px', borderRadius: 28,
         backgroundColor: STIL.verdeTransparent, border: '2px solid rgba(233,196,106,0.45)',
         fontFamily: STIL.fontText, fontWeight: 600, fontSize: 54, lineHeight: 1.25, color: STIL.alb,
         opacity: interpolate(frame, [de - 6, de + 4], [0, 1], clamp),
@@ -111,7 +112,7 @@ const Indemn: React.FC<{ url: string; telegram: string }> = ({ url, telegram }) 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return (
-    <div style={{ position: 'absolute', left: 80, right: 80, bottom: 600, display: 'flex', flexDirection: 'column', gap: 26, alignItems: 'flex-start' }}>
+    <div style={{ position: 'absolute', left: 80, right: 80, bottom: 530, display: 'flex', flexDirection: 'column', gap: 26, alignItems: 'flex-start' }}>
       <div
         style={{
           fontFamily: STIL.fontText, fontWeight: 700, fontSize: 52, color: STIL.verde, backgroundColor: STIL.auriu,
@@ -130,7 +131,7 @@ const Indemn: React.FC<{ url: string; telegram: string }> = ({ url, telegram }) 
 };
 
 const Progres: React.FC<{ index: number; total: number }> = ({ index, total }) => (
-  <div style={{ position: 'absolute', left: 80, right: 80, bottom: 200, display: 'flex', gap: 10 }}>
+  <div style={{ position: 'absolute', left: 80, right: 80, bottom: 150, display: 'flex', gap: 10 }}>
     {Array.from({ length: total }, (_, i) => (
       <div key={i} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: i <= index ? STIL.auriu : 'rgba(255,255,255,0.3)' }} />
     ))}
@@ -144,6 +145,7 @@ const ScenaVideo: React.FC<{ s: ReturnType<typeof planifica>[number]; index: num
   return (
     <AbsoluteFill style={{ opacity: index === 0 ? 1 : interpolate(frame, [0, STIL.trecere], [0, 1], clamp) }}>
       <Fundal poza={s.poza} lungime={s.lungime} index={index} focus={s.focus ?? 50} />
+      {ultima ? <AbsoluteFill style={{ backgroundColor: 'rgba(31,58,61,0.5)' }} /> : null}
       <Marca eticheta={p.eticheta} />
       <Titlu text={s.titlu} mare={ultima} />
       {ultima ? <Indemn url={p.url} telegram={p.telegram} /> : null}

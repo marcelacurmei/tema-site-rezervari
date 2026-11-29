@@ -15,6 +15,8 @@ export const STIL = {
   fontText: text.fontFamily,
   fps: 30,
   latime: 1080,
+  // Poza ocupă partea de sus; textul stă dedesubt, pe verde, ca să nu acopere camera.
+  inaltimeFoto: 1320,
   inaltime: 1920,
   // Ritmul: vocea începe la 0,35 s în scenă; după ea mai stăm 0,9 s; trecerea între scene durează 10 cadre.
   pauzaInainte: 0.35,

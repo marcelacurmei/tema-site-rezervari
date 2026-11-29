@@ -21,7 +21,8 @@ Remotion folosește și skill-ul `remotion-best-practices`.
 | Culori | verde `#1f3a3d` (fundal, cutii), auriu `#e9c46a` (linia de sub titlu, progres, butonul cu adresa), alb pentru text |
 | Fonturi | titluri Playfair Display 700 (100 px, ultima scenă 112 px); text Inter 600 (54 px). Minim 44 px pentru orice text important |
 | Zona sigură | 80 px stânga/dreapta, 110 px sus, ≥ 200 px jos |
-| Poze | doar poze reale din `video/public/poze/` (seria Pexels a studioului, vezi `media/pexels/SURSA.md`); poza orizontală se plimbă lent pe orizontală în jurul punctului `focus` (0 = stânga, 100 = dreapta) |
+| Poze | doar poze reale din `video/public/poze/` (seria Pexels a studioului, vezi `media/pexels/SURSA.md`); poza ocupă partea de sus (1320 px) și se plimbă lent pe orizontală în jurul punctului `focus` (0 = stânga, 100 = dreapta), apoi se topește în verde |
+| Așezare | sus: poza; jos, pe verde: titlul, subtitrarea și bara de progres – textul nu acoperă niciodată camera. În scena finală poza e întunecată cu 50 % |
 | Sus | sigla-căsuță + „AIRPORT BOUTIQUE RESIDENCE” + o etichetă aurie scurtă |
 | Titlu | 2–4 cuvinte, intră de jos, apoi linia aurie se întinde |
 | Subtitrare | cutie verde semitransparentă cu margine aurie; **textul e identic cu ce spune vocea** |

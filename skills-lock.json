@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "remotion-best-practices": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "computedHash": "6d6eceda49ab3ab082358e61388aaa0652a68ae66da242e18e0cc5af8fe2103c"
+    }
+  }
+}
