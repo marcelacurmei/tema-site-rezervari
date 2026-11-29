@@ -111,7 +111,8 @@ const configuratie = {
       prompt: { prompt: PROMPT, llm: 'gemini-2.5-flash', temperature: 0.3, tool_ids: [idSectiune, idCerere] },
     },
     language_presets: Object.fromEntries(['ru', 'uk', 'en'].map((l) => [l, { overrides: { agent: { first_message: PRIMUL[l], language: l } } }])),
-    tts: { model_id: 'eleven_flash_v2_5' },
+    // Aceeași voce ca în video-ul promo.
+    tts: { model_id: 'eleven_flash_v2_5', voice_id: JSON.parse(readFileSync(new URL('../video/src/scenariu.durate.json', import.meta.url), 'utf8')).voce },
     conversation: { max_duration_seconds: 300 },
   },
   platform_settings: {

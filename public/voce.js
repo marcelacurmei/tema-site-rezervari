@@ -1,6 +1,6 @@
 // Asistentul vocal (ElevenLabs Agents) pe site: butonul „Vorbește” și navigarea între secțiuni.
 // ID-ul agentului e public (nu e o cheie); cheia ElevenLabs stă doar pe server / în .env.local.
-export const AGENT_ID = '';
+export const AGENT_ID = 'agent_2401m8kfx8p4en3aftjpp9akth1m';
 
 // Secțiunile pe care agentul le poate arăta. Altele nu există – agentul spune asta și nu deschide nimic.
 export const SECTIUNI = {
