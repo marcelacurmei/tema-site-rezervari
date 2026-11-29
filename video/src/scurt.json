@@ -1,0 +1,28 @@
+{
+  "limba": "ru",
+  "url": "tema-site-rezervari.vercel.app",
+  "folderVoce": "voce-scurt",
+  "scene": [
+    {
+      "id": "bucatarie",
+      "poza": "poze/7045995.jpg",
+      "titlu": "Кофе перед вылетом",
+      "text": "Перед вылетом — кофе на своей кухне.",
+      "focus": 55
+    },
+    {
+      "id": "baie",
+      "poza": "poze/7046005.jpg",
+      "titlu": "Душ после рейса",
+      "text": "А после рейса — горячий душ.",
+      "focus": 40
+    },
+    {
+      "id": "cta",
+      "poza": "poze/7046007.jpg",
+      "titlu": "Бронируйте напрямую",
+      "text": "Бронируйте напрямую на сайте — без комиссии.",
+      "focus": 55
+    }
+  ]
+}
